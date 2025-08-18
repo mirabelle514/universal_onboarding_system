@@ -1,0 +1,10 @@
+export { config } from './config.js';
+export { resources } from './resources.js';
+export { documentation } from './documentation.js';
+export { teamDirectory } from './team-directory.js';
+export { workEnvironment } from './work-environment.js';
+export { essentialTools } from './essential-tools.js';
+export { collaborationSetup } from './collaboration-setup.js';
+export { platformAccess } from './platform-access.js';
+export { securitySetup } from './security-setup.js';
+export { teamWorkflow } from './team-workflow.js';

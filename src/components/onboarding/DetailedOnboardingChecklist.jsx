@@ -18,9 +18,13 @@ import {
   ExternalLink, 
   Settings, 
   Shield, 
-  Users 
+  Users,
+  Download,
+  FileText 
 } from 'lucide-react';
 import { copyToClipboard } from '../../utils/clipboard';
+import { generateCheatSheet, downloadCheatSheet, generateCommandsOnlyCheatSheet } from '../../utils/cheatSheet';
+import { roleConfigs, getRoleConfig, getRoleSection } from '../../data/roles/index.js';
 
 const DetailedOnboardingChecklist = () => {
   const [profile, setProfile] = useState({
@@ -53,6 +57,40 @@ const DetailedOnboardingChecklist = () => {
     setExpandedItems(newExpanded);
   };
 
+  const handleDownloadCheatSheet = () => {
+    if (!profile.role) return;
+    
+    const roleData = {
+      config: getRoleConfig(profile.role),
+      essentialTools: getRoleSection(profile.role, 'essentialTools'),
+      workEnvironment: getRoleSection(profile.role, 'workEnvironment'),
+      resources: getRoleSection(profile.role, 'resources'),
+      documentation: getRoleSection(profile.role, 'documentation'),
+      teamDirectory: getRoleSection(profile.role, 'teamDirectory'),
+      collaborationSetup: getRoleSection(profile.role, 'collaborationSetup'),
+      platformAccess: getRoleSection(profile.role, 'platformAccess'),
+      securitySetup: getRoleSection(profile.role, 'securitySetup'),
+      teamWorkflow: getRoleSection(profile.role, 'teamWorkflow')
+    };
+    
+    const cheatSheetContent = generateCheatSheet(profile.role, profile.experience, profile.os, roleData);
+    const filename = `${profile.role}-${profile.experience}-${profile.os}-cheat-sheet.md`;
+    downloadCheatSheet(cheatSheetContent, filename);
+  };
+
+  const handleDownloadCommandsOnly = () => {
+    if (!profile.role) return;
+    
+    const roleData = {
+      config: getRoleConfig(profile.role),
+      essentialTools: getRoleSection(profile.role, 'essentialTools')
+    };
+    
+    const commandsContent = generateCommandsOnlyCheatSheet(profile.role, profile.experience, profile.os, roleData);
+    const filename = `${profile.role}-${profile.experience}-${profile.os}-commands.md`;
+    downloadCheatSheet(commandsContent, filename);
+  };
+
 
   const getProgress = (items) => {
     const totalItems = items.length;
@@ -60,61 +98,20 @@ const DetailedOnboardingChecklist = () => {
     return totalItems > 0 ? Math.round((completedItems / totalItems) * 100) : 0;
   };
 
-  const roleConfigs = {
-    'ux-designer': {
-      icon: Palette,
-      color: 'purple',
-      title: 'UX Designer',
-      description: 'Design user-centered experiences'
-    },
-    'ui-designer': {
-      icon: Palette,
-      color: 'purple',
-      title: 'UI Designer',
-      description: 'Create beautiful user interfaces'
-    },
-    'product-designer': {
-      icon: Palette,
-      color: 'purple',
-      title: 'Product Designer',
-      description: 'Design end-to-end product experiences'
-    },
-    'frontend': {
-      icon: Code,
-      color: 'blue',
-      title: 'Frontend Developer',
-      description: 'Build amazing user interfaces'
-    },
-    'backend': {
-      icon: Code,
-      color: 'blue',
-      title: 'Backend Developer',
-      description: 'Build robust server applications'
-    },
-    'fullstack': {
-      icon: Code,
-      color: 'blue',
-      title: 'Full Stack Developer',
-      description: 'Build end-to-end applications'
-    },
-    'product-manager': {
-      icon: BarChart3,
-      color: 'green',
-      title: 'Product Manager',
-      description: 'Drive product strategy and execution'
-    },
-    'devops': {
-      icon: Settings,
-      color: 'orange',
-      title: 'DevOps Engineer',
-      description: 'Automate and scale infrastructure'
-    },
-    'qa': {
-      icon: Shield,
-      color: 'red',
-      title: 'QA Engineer',
-      description: 'Ensure quality and reliability'
-    }
+  // Get icon component from string name
+  const getIconComponent = (iconName) => {
+    const iconMap = {
+      'Palette': Palette,
+      'Code': Code,
+      'Smartphone': Smartphone,
+      'BarChart3': BarChart3,
+      'Users': Users,
+      'User': User,
+      'FileText': FileText,
+      'Settings': Settings,
+      'Shield': Shield
+    };
+    return iconMap[iconName] || Users;
   };
 
   // Comprehensive detailed checklist database
@@ -1422,7 +1419,7 @@ const DetailedOnboardingChecklist = () => {
   };
 
   const colors = colorClasses[currentRole?.color || 'gray'];
-  const RoleIcon = currentRole?.icon || Users;
+  const RoleIcon = currentRole ? getIconComponent(currentRole.icon) : Users;
 
   return (
     <div className={`min-h-screen bg-gradient-to-br ${colors.bg}`}>
@@ -1555,13 +1552,52 @@ const DetailedOnboardingChecklist = () => {
             </div>
           </div>
 
-          {/* Progress Bar */}
+          {/* Progress Bar and Download Buttons */}
           {profile.role && (
-            <div className="w-full bg-gray-200 rounded-full h-3 mb-4">
-              <div 
-                className={`bg-gradient-to-r ${colors.gradient} h-3 rounded-full transition-all duration-300`}
-                style={{ width: `${progress}%` }}
-              />
+            <div className="space-y-4">
+              <div className="w-full bg-gray-200 rounded-full h-3">
+                <div 
+                  className={`bg-gradient-to-r ${colors.gradient} h-3 rounded-full transition-all duration-300`}
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+              
+              {/* Cheat Sheet Download Buttons */}
+              <div className="flex flex-wrap gap-3">
+                <button
+                  onClick={handleDownloadCheatSheet}
+                  className={`inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    colors.accent === 'purple' ? 'bg-purple-100 text-purple-700 hover:bg-purple-200' :
+                    colors.accent === 'blue' ? 'bg-blue-100 text-blue-700 hover:bg-blue-200' :
+                    colors.accent === 'green' ? 'bg-green-100 text-green-700 hover:bg-green-200' :
+                    colors.accent === 'orange' ? 'bg-orange-100 text-orange-700 hover:bg-orange-200' :
+                    colors.accent === 'red' ? 'bg-red-100 text-red-700 hover:bg-red-200' :
+                    'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  }`}
+                >
+                  <Download className="w-4 h-4 mr-2" />
+                  Download Complete Cheat Sheet
+                </button>
+                
+                <button
+                  onClick={handleDownloadCommandsOnly}
+                  className={`inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    colors.accent === 'purple' ? 'bg-purple-50 text-purple-600 hover:bg-purple-100 border border-purple-200' :
+                    colors.accent === 'blue' ? 'bg-blue-50 text-blue-600 hover:bg-blue-100 border border-blue-200' :
+                    colors.accent === 'green' ? 'bg-green-50 text-green-600 hover:bg-green-100 border border-green-200' :
+                    colors.accent === 'orange' ? 'bg-orange-50 text-orange-600 hover:bg-orange-100 border border-orange-200' :
+                    colors.accent === 'red' ? 'bg-red-50 text-red-600 hover:bg-red-100 border border-red-200' :
+                    'bg-gray-50 text-gray-600 hover:bg-gray-100 border border-gray-200'
+                  }`}
+                >
+                  <FileText className="w-4 h-4 mr-2" />
+                  Download Commands Only
+                </button>
+              </div>
+              
+              <div className="text-sm text-gray-600">
+                <p><strong>💡 Tip:</strong> Download the cheat sheet to have all commands and instructions available offline during your setup process.</p>
+              </div>
             </div>
           )}
         </div>
@@ -1709,7 +1745,7 @@ const DetailedOnboardingChecklist = () => {
             {/* Help Section */}
             <div className="mt-6 bg-yellow-50 rounded-xl p-6 border border-yellow-200">
               <h3 className="text-lg font-semibold text-yellow-900 mb-4">Need Help?</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="bg-white p-4 rounded-lg border border-yellow-200">
                   <h4 className="font-medium text-yellow-900 mb-2">Stuck on a Step?</h4>
                   <p className="text-sm text-yellow-700">
@@ -1722,6 +1758,13 @@ const DetailedOnboardingChecklist = () => {
                   <p className="text-sm text-yellow-700">
                     Copy the exact error message and search our team wiki or ask in Slack. 
                     Many common issues have documented solutions.
+                  </p>
+                </div>
+                <div className="bg-white p-4 rounded-lg border border-yellow-200">
+                  <h4 className="font-medium text-yellow-900 mb-2">📄 Use Your Cheat Sheet!</h4>
+                  <p className="text-sm text-yellow-700">
+                    Downloaded your cheat sheet? Keep it handy for quick reference to all commands 
+                    and steps without needing to stay on this page.
                   </p>
                 </div>
               </div>
