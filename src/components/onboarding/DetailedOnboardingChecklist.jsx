@@ -1596,7 +1596,7 @@ const DetailedOnboardingChecklist = () => {
               </div>
               
               <div className="text-sm text-gray-600">
-                <p><strong>💡 Tip:</strong> Download the cheat sheet to have all commands and instructions available offline during your setup process.</p>
+                <p><strong>Tip:</strong> Download the cheat sheet to have all commands and instructions available offline during your setup process.</p>
               </div>
             </div>
           )}

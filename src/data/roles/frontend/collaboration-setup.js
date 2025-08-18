@@ -1,62 +1,61 @@
 export const collaborationSetup = {
   junior: {
-    workflows: [
-      { name: 'Daily Standups', description: 'Participate in daily team sync meetings', frequency: 'Daily' },
-      { name: 'Code Reviews', description: 'Submit PRs for review and review others\' code', frequency: 'Per PR' },
-      { name: 'Sprint Planning', description: 'Participate in sprint planning sessions', frequency: 'Bi-weekly' },
-      { name: 'Retrospectives', description: 'Join team retrospective meetings', frequency: 'Bi-weekly' }
+    macos: [
+      { tool: 'Slack', setup: 'Join team channels (#frontend-team, #general, #random) and configure notification preferences for work hours', priority: 'high', timeToComplete: '15 min', verificationStep: 'Send introduction message in #frontend-team' },
+      { tool: 'GitHub', setup: 'Configure SSH keys, enable 2FA, and request repository access for all frontend projects', priority: 'high', timeToComplete: '30 min', verificationStep: 'Clone main repository and create test branch' },
+      { tool: 'Figma', setup: 'Request design file access, install desktop app, and familiarize with design system components', priority: 'medium', timeToComplete: '20 min', verificationStep: 'Export a component asset from design system' },
+      { tool: 'Jira', setup: 'Set up account, join project boards, and configure dashboard for current sprint tasks', priority: 'medium', timeToComplete: '25 min', verificationStep: 'Create and assign yourself a test task' },
+      { tool: 'Zoom', setup: 'Install desktop client, test audio/video, and add to calendar integration', priority: 'medium', timeToComplete: '10 min', verificationStep: 'Join daily standup meeting successfully' },
+      { tool: 'Google Calendar', setup: 'Add team calendar, set working hours, and enable meeting notifications', priority: 'high', timeToComplete: '10 min', verificationStep: 'View team meeting schedule' }
     ],
-    tools: [
-      { name: 'Slack', purpose: 'Team communication', setup: 'Join #frontend-team channel' },
-      { name: 'GitHub', purpose: 'Code collaboration', setup: 'Request access to repositories' },
-      { name: 'Figma', purpose: 'Design collaboration', setup: 'Request access to design files' },
-      { name: 'Jira', purpose: 'Task tracking', setup: 'Get account and project access' }
+    windows: [
+      { tool: 'Microsoft Teams', setup: 'Install desktop app, join team channels, and configure presence settings', priority: 'high', timeToComplete: '20 min', verificationStep: 'Participate in team chat discussion' },
+      { tool: 'Azure DevOps', setup: 'Configure account, set up repository access, and install VS Code extension', priority: 'high', timeToComplete: '35 min', verificationStep: 'Create pull request from feature branch' },
+      { tool: 'Confluence', setup: 'Set up account, bookmark team spaces, and configure page notifications', priority: 'medium', timeToComplete: '15 min', verificationStep: 'Comment on team documentation page' },
+      { tool: 'PowerBI', setup: 'Request access to frontend metrics dashboard and configure data refresh', priority: 'low', timeToComplete: '15 min', verificationStep: 'View current sprint metrics' }
     ],
-    processes: [
-      { name: 'Git Workflow', description: 'Feature branch workflow with PR reviews' },
-      { name: 'Code Standards', description: 'Follow ESLint and Prettier configurations' },
-      { name: 'Testing', description: 'Write unit tests for new components' },
-      { name: 'Documentation', description: 'Update README and component docs' }
+    linux: [
+      { tool: 'Discord', setup: 'Join development community servers and configure notification preferences', priority: 'low', timeToComplete: '10 min', verificationStep: 'Introduce yourself in community channel' },
+      { tool: 'GitLab', setup: 'Configure SSH keys, enable 2FA, and request project access permissions', priority: 'high', timeToComplete: '30 min', verificationStep: 'Clone project repository successfully' },
+      { tool: 'Miro', setup: 'Join team workspace, familiarize with brainstorming templates, and test collaboration features', priority: 'low', timeToComplete: '15 min', verificationStep: 'Add sticky note to team retrospective board' },
+      { tool: 'Linear', setup: 'Set up account, join project tracking, and configure issue notifications', priority: 'medium', timeToComplete: '20 min', verificationStep: 'Update status on assigned issue' }
     ]
   },
   mid: {
-    workflows: [
-      { name: 'Technical Design Reviews', description: 'Participate in architecture discussions', frequency: 'As needed' },
-      { name: 'Mentoring Sessions', description: 'Mentor junior developers', frequency: 'Weekly' },
-      { name: 'Cross-team Collaboration', description: 'Work with design and backend teams', frequency: 'Ongoing' },
-      { name: 'Feature Planning', description: 'Help plan technical implementation', frequency: 'Per feature' }
+    macos: [
+      { workflow: 'Code Review Process', description: 'Review 2-3 PRs daily, provide constructive feedback, and ensure code quality standards', responsibility: 'reviewer', timeCommitment: '1-2 hours daily', expectations: 'Thorough reviews with actionable feedback' },
+      { workflow: 'Sprint Planning', description: 'Lead story estimation, break down complex tasks, and identify technical risks', responsibility: 'contributor', timeCommitment: '2 hours bi-weekly', expectations: 'Accurate estimates and risk identification' },
+      { workflow: 'Technical Discussions', description: 'Facilitate architecture discussions, propose solutions, and document decisions', responsibility: 'facilitator', timeCommitment: '3-4 hours weekly', expectations: 'Clear technical communication and decision documentation' },
+      { workflow: 'Mentoring', description: 'Mentor 1-2 junior developers through pair programming and code reviews', responsibility: 'mentor', timeCommitment: '2-3 hours weekly', expectations: 'Structured mentoring with growth tracking' }
     ],
-    tools: [
-      { name: 'Confluence', purpose: 'Technical documentation', setup: 'Create and maintain tech docs' },
-      { name: 'Linear', purpose: 'Advanced project tracking', setup: 'Manage technical tasks' },
-      { name: 'Notion', purpose: 'Team knowledge base', setup: 'Contribute to team wiki' },
-      { name: 'Zoom', purpose: 'Video collaboration', setup: 'Host technical discussions' }
+    windows: [
+      { workflow: 'Release Management', description: 'Coordinate feature releases, manage deployment pipeline, and handle rollback procedures', responsibility: 'coordinator', timeCommitment: '4-6 hours per release', expectations: 'Smooth releases with minimal downtime' },
+      { workflow: 'Cross-team Collaboration', description: 'Interface with backend, design, and product teams for feature alignment', responsibility: 'liaison', timeCommitment: '2-3 hours weekly', expectations: 'Clear communication and requirement alignment' },
+      { workflow: 'Documentation', description: 'Maintain technical docs, API documentation, and onboarding guides', responsibility: 'maintainer', timeCommitment: '1-2 hours weekly', expectations: 'Up-to-date and comprehensive documentation' },
+      { workflow: 'Performance Monitoring', description: 'Monitor Core Web Vitals, identify bottlenecks, and implement optimizations', responsibility: 'monitor', timeCommitment: '2-3 hours weekly', expectations: 'Proactive performance improvements' }
     ],
-    processes: [
-      { name: 'Architecture Reviews', description: 'Review and propose technical solutions' },
-      { name: 'Performance Monitoring', description: 'Monitor and optimize application performance' },
-      { name: 'Security Reviews', description: 'Participate in security assessments' },
-      { name: 'Knowledge Sharing', description: 'Lead tech talks and documentation' }
+    linux: [
+      { workflow: 'Infrastructure Coordination', description: 'Collaborate with DevOps on CI/CD improvements and deployment strategies', responsibility: 'collaborator', timeCommitment: '1-2 hours weekly', expectations: 'Improved deployment reliability' },
+      { workflow: 'Security Reviews', description: 'Participate in security assessments, implement security best practices', responsibility: 'participant', timeCommitment: '1 hour weekly', expectations: 'Security-conscious development practices' },
+      { workflow: 'Open Source Contributions', description: 'Contribute to relevant OSS projects and maintain internal open source libraries', responsibility: 'contributor', timeCommitment: '2-4 hours monthly', expectations: 'Regular contributions and community engagement' },
+      { workflow: 'Community Engagement', description: 'Participate in conferences, write technical blog posts, and share knowledge', responsibility: 'ambassador', timeCommitment: '4-8 hours monthly', expectations: 'Thought leadership and knowledge sharing' }
     ]
   },
   senior: {
-    workflows: [
-      { name: 'Technical Leadership', description: 'Lead technical decision making', frequency: 'Ongoing' },
-      { name: 'Cross-functional Planning', description: 'Collaborate with product and design leadership', frequency: 'Weekly' },
-      { name: 'Team Development', description: 'Develop team skills and processes', frequency: 'Ongoing' },
-      { name: 'Strategic Planning', description: 'Contribute to technical strategy', frequency: 'Quarterly' }
+    macos: [
+      { responsibility: 'Technical Leadership', description: 'Drive architectural decisions, set technical standards, and guide team direction', scope: 'team', timeCommitment: '50% of role', expectations: 'Clear technical vision and team alignment' },
+      { responsibility: 'Strategy Planning', description: 'Define technology roadmap, evaluate new technologies, and plan technical initiatives', scope: 'organization', timeCommitment: '20% of role', expectations: 'Strategic technology decisions with business alignment' },
+      { responsibility: 'Team Development', description: 'Develop team capabilities, plan career growth, and build technical expertise', scope: 'team', timeCommitment: '20% of role', expectations: 'Team growth and skill development' }
     ],
-    tools: [
-      { name: 'Miro', purpose: 'Technical planning and diagramming', setup: 'Create architecture diagrams' },
-      { name: 'DataDog', purpose: 'Application monitoring', setup: 'Configure monitoring dashboards' },
-      { name: 'PagerDuty', purpose: 'Incident management', setup: 'Set up on-call rotations' },
-      { name: 'Terraform', purpose: 'Infrastructure collaboration', setup: 'Manage infrastructure as code' }
+    windows: [
+      { responsibility: 'Cross-functional Leadership', description: 'Lead cross-team initiatives, coordinate with stakeholders, and drive organizational change', scope: 'organization', timeCommitment: '30% of role', expectations: 'Successful cross-functional project delivery' },
+      { responsibility: 'Vendor Management', description: 'Evaluate technology vendors, manage relationships, and negotiate contracts', scope: 'organization', timeCommitment: '10% of role', expectations: 'Cost-effective technology partnerships' },
+      { responsibility: 'Innovation Management', description: 'Drive innovation initiatives, evaluate emerging technologies, and foster experimentation', scope: 'organization', timeCommitment: '15% of role', expectations: 'Innovation pipeline and technology adoption' }
     ],
-    processes: [
-      { name: 'Technical Strategy', description: 'Define long-term technical direction' },
-      { name: 'Team Scaling', description: 'Plan team growth and structure' },
-      { name: 'Incident Response', description: 'Lead critical incident resolution' },
-      { name: 'Technology Evaluation', description: 'Evaluate and adopt new technologies' }
+    linux: [
+      { responsibility: 'System Architecture', description: 'Design system architecture, ensure scalability, and maintain technical coherence', scope: 'organization', timeCommitment: '25% of role', expectations: 'Scalable and maintainable system design' },
+      { responsibility: 'Technical Standards', description: 'Define coding standards, establish best practices, and ensure quality gates', scope: 'organization', timeCommitment: '15% of role', expectations: 'Consistent technical standards across teams' },
+      { responsibility: 'Knowledge Transfer', description: 'Ensure knowledge documentation, conduct technical training, and build institutional knowledge', scope: 'organization', timeCommitment: '10% of role', expectations: 'Comprehensive knowledge base and team capability' }
     ]
   }
 };
