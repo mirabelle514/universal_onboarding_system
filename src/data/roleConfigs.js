@@ -90,7 +90,9 @@ export const getIconComponent = (iconName) => {
     'User': 'User',
     'FileText': 'FileText',
     'Settings': 'Settings',
-    'Shield': 'Shield'
+    'Shield': 'Shield',
+    'CheckCircle': 'CheckCircle',
+    'Search': 'Search'
   };
   return iconMap[iconName] || 'Users';
 };

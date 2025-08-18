@@ -1,6 +1,6 @@
 export const config = {
   id: 'ux-researcher',
-  icon: 'Search',
+  icon: 'User',
   color: 'purple',
   title: 'UX Researcher',
   description: 'User research, usability testing, and behavioral analysis',

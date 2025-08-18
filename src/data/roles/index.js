@@ -20,7 +20,7 @@ import * as mobile from './mobile/index.js';
 import * as devops from './devops/index.js';
 
 // QA Engineer
-import * as qa from './qa/index.js';
+import * as qa from './qa-engineer/index.js';
 
 // Product Manager
 import * as productManager from './product-manager/index.js';
