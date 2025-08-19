@@ -1,8 +1,9 @@
-import { useMemo } from 'react';
+export const useProgress = () => {
+  const getProgress = (items, checkedItems) => {
+    if (!items || items.length === 0) return 0;
+    const checkedCount = items.filter(item => checkedItems.has(item.id)).length;
+    return Math.round((checkedCount / items.length) * 100);
+  };
 
-export const useProgress = (checkedItems, totalItems) => {
-  return useMemo(() => {
-    if (totalItems === 0) return 0;
-    return Math.round((checkedItems.size / totalItems) * 100);
-  }, [checkedItems.size, totalItems]);
+  return { getProgress };
 };
