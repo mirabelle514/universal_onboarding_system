@@ -1,31 +1,37 @@
 import React, { useState } from 'react';
-import { CheckCircle, Copy, ChevronDown, ChevronUp, User, Monitor, Briefcase, Calendar } from 'lucide-react';
+import { Copy, ChevronDown, ChevronUp, User, Briefcase, Calendar } from 'lucide-react';
 import { copyToClipboard } from '../../utils/clipboard';
 import { useLocalStorage } from '../../hooks/useLocalStorage';
 import { useChecklist } from '../../hooks/useChecklist';
 import { useProgress } from '../../hooks/useProgress';
 import { roleConfigs } from '../../data/roleConfigs';
 
-const DetailedOnboardingChecklist = () => {
-  const [profile, setProfile] = useLocalStorage('onboardingProfile', {
-    role: '',
-    experience: 'junior',
-    os: 'macos',
-    name: ''
-  });
+const DetailedOnboardingChecklist = ({ initialProfile, onBackToRoles }) => {
+  const [profile, setProfile] = useLocalStorage('onboardingProfile', 
+    initialProfile || {
+      role: '',
+      experience: 'junior',
+      os: 'macos',
+      name: ''
+    }
+  );
 
   const [currentStep, setCurrentStep] = useState(1);
-  const { checkedItems, toggleItem } = useChecklist();
+  const { checkedItems, handleCheck: toggleItem } = useChecklist('onboarding-checklist');
   const { getProgress } = useProgress();
   const [expandedItems, setExpandedItems] = useState({});
 
   const toggleExpanded = (itemId) => {
-    setExpandedItems(prev => ({
-      ...prev,
-      [itemId]: !prev[itemId]
-    }));
+    setExpandedItems(prev => {
+      const newState = { ...prev };
+      if (newState[itemId]) {
+        delete newState[itemId]; // Remove to prevent memory leak
+      } else {
+        newState[itemId] = true;
+      }
+      return newState;
+    });
   };
-
   // Define the 9 progressive onboarding steps
   const onboardingSteps = [
     { id: 1, title: 'Resources', description: 'Role-specific learning materials adapted by experience level and OS' },
@@ -136,17 +142,12 @@ const DetailedOnboardingChecklist = () => {
   // Calculate progress for current step
   const stepProgress = getProgress(currentChecklist, checkedItems);
   
-  // Check if current step is completed (all items checked)
-  const isCurrentStepCompleted = currentChecklist.length > 0 && stepProgress === 100;
-  
   // Manual step navigation
   const goToStep = (stepNumber) => {
     if (stepNumber >= 1 && stepNumber <= 9) {
       setCurrentStep(stepNumber);
     }
   };
-  
-  const categories = currentChecklist.length > 0 ? [currentChecklist[0].category] : [];
 
   const CommandBlock = ({ command, description, note, action }) => (
     <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-3">
@@ -205,13 +206,53 @@ const DetailedOnboardingChecklist = () => {
   }
 
   const currentStepInfo = onboardingSteps[currentStep - 1];
-  const colors = {
-    accent: currentRole?.color === 'blue' ? 'blue' : 
-            currentRole?.color === 'green' ? 'green' : 
-            currentRole?.color === 'purple' ? 'purple' : 
-            currentRole?.color === 'orange' ? 'orange' : 
-            currentRole?.color === 'red' ? 'red' : 'blue'
+  
+  // Get role-based color classes (static for Tailwind)
+  const getColorClasses = () => {
+    const roleColor = currentRole?.color || 'blue';
+    
+    const colorMap = {
+      blue: {
+        bg: 'bg-blue-100',
+        text: 'text-blue-600',
+        button: 'bg-blue-600 hover:bg-blue-700',
+        progress: 'bg-blue-600',
+        checkbox: 'bg-blue-600 border-blue-600'
+      },
+      green: {
+        bg: 'bg-green-100',
+        text: 'text-green-600',
+        button: 'bg-green-600 hover:bg-green-700',
+        progress: 'bg-green-600',
+        checkbox: 'bg-green-600 border-green-600'
+      },
+      purple: {
+        bg: 'bg-purple-100',
+        text: 'text-purple-600',
+        button: 'bg-purple-600 hover:bg-purple-700',
+        progress: 'bg-purple-600',
+        checkbox: 'bg-purple-600 border-purple-600'
+      },
+      orange: {
+        bg: 'bg-orange-100',
+        text: 'text-orange-600',
+        button: 'bg-orange-600 hover:bg-orange-700',
+        progress: 'bg-orange-600',
+        checkbox: 'bg-orange-600 border-orange-600'
+      },
+      red: {
+        bg: 'bg-red-100',
+        text: 'text-red-600',
+        button: 'bg-red-600 hover:bg-red-700',
+        progress: 'bg-red-600',
+        checkbox: 'bg-red-600 border-red-600'
+      }
+    };
+    
+    return colorMap[roleColor] || colorMap.blue;
   };
+  
+  const colors = getColorClasses();
 
   return (
     <div className="max-w-6xl mx-auto p-6">
@@ -219,13 +260,7 @@ const DetailedOnboardingChecklist = () => {
       <div className="mb-8">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center space-x-3">
-            <div className={`p-2 rounded-lg ${
-              colors.accent === 'blue' ? 'bg-blue-100 text-blue-600' :
-              colors.accent === 'green' ? 'bg-green-100 text-green-600' :
-              colors.accent === 'purple' ? 'bg-purple-100 text-purple-600' :
-              colors.accent === 'orange' ? 'bg-orange-100 text-orange-600' :
-              colors.accent === 'red' ? 'bg-red-100 text-red-600' : 'bg-blue-100 text-blue-600'
-            }`}>
+            <div className={`p-2 rounded-lg ${colors.bg} ${colors.text}`}>
               <Briefcase className="w-6 h-6" />
             </div>
             <div>
@@ -235,7 +270,7 @@ const DetailedOnboardingChecklist = () => {
           </div>
           <div className="flex items-center space-x-4">
             <button
-              onClick={() => setProfile(prev => ({ ...prev, role: '' }))}
+              onClick={() => onBackToRoles ? onBackToRoles() : setProfile(prev => ({ ...prev, role: '' }))}
               className="px-3 py-1 text-sm bg-gray-100 text-gray-600 rounded hover:bg-gray-200"
             >
               Change Role
@@ -291,17 +326,13 @@ const DetailedOnboardingChecklist = () => {
         {/* Step Navigation */}
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center space-x-2">
-            {onboardingSteps.map((step, index) => (
+            {onboardingSteps.map((step) => (
               <button
                 key={step.id}
                 onClick={() => goToStep(step.id)}
                 className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-colors ${
                   currentStep === step.id
-                    ? colors.accent === 'blue' ? 'bg-blue-600 text-white' :
-                      colors.accent === 'green' ? 'bg-green-600 text-white' :
-                      colors.accent === 'purple' ? 'bg-purple-600 text-white' :
-                      colors.accent === 'orange' ? 'bg-orange-600 text-white' :
-                      colors.accent === 'red' ? 'bg-red-600 text-white' : 'bg-blue-600 text-white'
+                    ? `${colors.progress} text-white`
                     : 'bg-gray-200 text-gray-600 hover:bg-gray-300'
                 }`}
               >
@@ -320,13 +351,7 @@ const DetailedOnboardingChecklist = () => {
             <button
               onClick={() => goToStep(Math.min(9, currentStep + 1))}
               disabled={currentStep === 9}
-              className={`px-3 py-1 text-sm rounded text-white ${
-                colors.accent === 'blue' ? 'bg-blue-600 hover:bg-blue-700' :
-                colors.accent === 'green' ? 'bg-green-600 hover:bg-green-700' :
-                colors.accent === 'purple' ? 'bg-purple-600 hover:bg-purple-700' :
-                colors.accent === 'orange' ? 'bg-orange-600 hover:bg-orange-700' :
-                colors.accent === 'red' ? 'bg-red-600 hover:bg-red-700' : 'bg-blue-600 hover:bg-blue-700'
-              } disabled:opacity-50 disabled:cursor-not-allowed`}
+              className={`px-3 py-1 text-sm rounded text-white ${colors.button} disabled:opacity-50 disabled:cursor-not-allowed`}
             >
               Next
             </button>
@@ -353,13 +378,7 @@ const DetailedOnboardingChecklist = () => {
           {/* Progress Bar */}
           <div className="w-full bg-gray-200 rounded-full h-2">
             <div 
-              className={`h-2 rounded-full transition-all duration-300 ${
-                colors.accent === 'blue' ? 'bg-blue-600' :
-                colors.accent === 'green' ? 'bg-green-600' :
-                colors.accent === 'purple' ? 'bg-purple-600' :
-                colors.accent === 'orange' ? 'bg-orange-600' :
-                colors.accent === 'red' ? 'bg-red-600' : 'bg-blue-600'
-              }`}
+              className={`h-2 rounded-full transition-all duration-300 ${colors.progress}`}
               style={{ width: `${stepProgress}%` }}
             />
           </div>
@@ -386,15 +405,15 @@ const DetailedOnboardingChecklist = () => {
                             onClick={() => toggleItem(itemId)}
                             className={`mt-1 w-5 h-5 rounded border-2 flex items-center justify-center transition-colors ${
                               isChecked
-                                ? colors.accent === 'blue' ? 'bg-blue-600 border-blue-600' :
-                                  colors.accent === 'green' ? 'bg-green-600 border-green-600' :
-                                  colors.accent === 'purple' ? 'bg-purple-600 border-purple-600' :
-                                  colors.accent === 'orange' ? 'bg-orange-600 border-orange-600' :
-                                  colors.accent === 'red' ? 'bg-red-600 border-red-600' : 'bg-blue-600 border-blue-600'
+                                ? colors.checkbox
                                 : 'border-gray-300 hover:border-gray-400'
                             }`}
                           >
-                            {isChecked && <CheckCircle className="w-3 h-3 text-white" />}
+                            {isChecked && (
+                              <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                              </svg>
+                            )}
                           </button>
                           <div className="flex-1">
                             <div className="flex items-center justify-between">
